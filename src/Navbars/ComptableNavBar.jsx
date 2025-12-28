@@ -3,24 +3,26 @@ import { Link, useNavigate } from 'react-router-dom';
 
 function ComptableNavBar() {
   const navigate = useNavigate();
-  
+
   const logout = () => {
     localStorage.clear();
     navigate('/');
   };
 
   return (
-    <nav className="navbar">
-      <div className="navbar-brand">Invoice Manager</div>
-      <div className="navbar-links">
-        <Link to="/products" className="btn btn-ghost btn-sm">Produits</Link>
-        <Link to="/invoices" className="btn btn-ghost btn-sm">Factures</Link>
-        <Link to="/clients" className="btn btn-ghost btn-sm">Clients</Link>
-        <Link to="/add-client" className="btn btn-secondary btn-sm">+ Client</Link>
-        <Link to="/create-invoice" className="btn btn-primary btn-sm">Créer Facture</Link>
-        <button onClick={logout} className="btn btn-ghost btn-sm">Déconnexion</button>
+    <aside className="sidebar">
+      <div className="brand">Invoice Manager</div>
+      <nav className="nav-list">
+        <Link to="/create-invoice" className="nav-item nav-primary">Créer Facture</Link>
+        <Link to="/invoices" className="nav-item">Factures</Link>
+        <Link to="/clients" className="nav-item">Clients</Link>
+         <Link to="/my-invoices/comptable" className="nav-item">Mes Factures</Link>
+        <Link to="/products" className="nav-item">Produits</Link>
+        </nav>
+      <div className="sidebar-footer">
+        <button onClick={logout} className="btn btn-secondary btn-sm">Déconnexion</button>
       </div>
-    </nav>
+    </aside>
   );
 }
 

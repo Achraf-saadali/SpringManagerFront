@@ -3,22 +3,25 @@ import { Link, useNavigate } from 'react-router-dom';
 
 function ClientNavBar() {
   const navigate = useNavigate();
-  
+
   const logout = () => {
     localStorage.clear();
     navigate('/');
   };
 
   return (
-    <nav className="navbar">
-      <div className="navbar-brand">Invoice Manager</div>
-      <div className="navbar-links">
-        <Link to="/my-invoices" className="btn btn-ghost btn-sm">Mes Factures</Link>
-        <Link to="/profile" className="btn btn-ghost btn-sm">Mon Profil</Link>
-        <Link to="/pay" className="btn btn-primary btn-sm">Payer</Link>
-        <button onClick={logout} className="btn btn-ghost btn-sm">Déconnexion</button>
+    <aside className="sidebar">
+      <div className="brand">Invoice Manager</div>
+      <nav className="nav-list">
+        <Link to="/my-invoices/client" className="nav-item">Mes Factures</Link>
+        <Link to="/profile" className="nav-item">Profile</Link>
+         <Link to="/products" className="nav-item">Produits</Link>
+        
+      </nav>
+      <div className="sidebar-footer">
+        <button onClick={logout} className="btn btn-secondary btn-sm">Déconnexion</button>
       </div>
-    </nav>
+    </aside>
   );
 }
 

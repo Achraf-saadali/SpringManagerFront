@@ -1,17 +1,15 @@
 import React, { useState } from 'react';
-import { backend_springboot_URL } from '../uri/uris.jsx';
+import {  backend_springboot_URL } from '../uri/uris.jsx';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 
 function SendResetLink() {
   const navigate = useNavigate();
-
+ const [searchParams] = useSearchParams();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
   const [emailSent, setEmailSent] = useState(false);
   const [error, setError] = useState('');
-  const [pwdToken, setPwdToken] = useState('');
   const [role, setRole] = useState('');
-  const [searchParams] = useSearchParams();
 
   const isValidEmail = (email) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -40,20 +38,24 @@ function SendResetLink() {
     setLoading(true);
 
     try {
-      const response = await backend_springboot_URL.post('/auth/test?email=' + email + '&role=' + role);
+      localStorage.setItem("pwdRole",role);
+      const response = await backend_springboot_URL.post(`/password/send-link?email=${email}&role=${role}`);
 
-      const { pwDToken, message } = response.data;
-      setPwdToken(pwDToken);
+      const pwDToken = response.data;
 
-      console.log('Response:', response.data);
+      
+      console.log('Token reçu:', pwDToken);
 
       if (pwDToken) {
         setEmailSent(true);
-        searchParams.set('pwdToken', pwDToken);
         setError('');
-      } else if (message) {
-        setError(message);
-      }
+        searchParams.set("pwdToken",pwDToken);
+        searchParams.set("email",email);
+        
+        
+        
+   
+      } 
     } catch (err) {
       console.error('Error:', err);
       setError(
@@ -265,9 +267,9 @@ function SendResetLink() {
               backgroundColor: 'var(--muted)'
             }}>
               {[
-                { step: 1, text: 'Vérifiez votre boîte de réception' },
-                { step: 2, text: 'Cliquez sur le lien de réinitialisation' },
-                { step: 3, text: 'Créez votre nouveau mot de passe' }
+                { step: 1, text: 'Email envoyé avec succès' },
+                { step: 2, text: 'Redirection automatique en cours...' },
+                { step: 3, text: 'Vous allez créer votre nouveau mot de passe' }
               ].map((item, index) => (
                 <div 
                   key={item.step}
@@ -319,13 +321,6 @@ function SendResetLink() {
                 style={{ width: '100%' }}
               >
                 🔄 Renvoyer l'email
-              </button>
-              <button 
-                onClick={() => navigate('/')} 
-                className="btn btn-primary"
-                style={{ width: '100%' }}
-              >
-                Retour à la connexion
               </button>
             </div>
 

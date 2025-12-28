@@ -27,13 +27,23 @@ function MainLayout({ children }) {
       default: return <AdminNavBar />;
     }
   };
-
   return (
     <div className="app-container">
-      {renderNav()}
-      <main className="page-container">
-        {children}
-      </main>
+      <div className="layout-grid">
+        {renderNav()}
+        <div>
+          <div className="topbar">
+            <div className="page-title">Invoice Manager</div>
+            <div className="muted">{role ? `Logged as ${role}` : ''}</div>
+          </div>
+          <main className="page-container">
+            <div className="card">
+              {children}
+            </div>
+          </main>
+        </div>
+      </div>
+      <div className="footer">© {new Date().getFullYear()} Invoice Manager — All rights reserved.</div>
     </div>
   );
 }

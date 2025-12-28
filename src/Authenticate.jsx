@@ -64,6 +64,7 @@ function Authenticate() {
       if (token) {
         localStorage.setItem("token", token);
         localStorage.setItem("role", userRole);
+        localStorage.setItem("code",comptableCode ? comptableCode :clientCode ? clientCode :'');
         navigate("/dashboard");
       } else if (message) {
         setError(message);
